@@ -9,7 +9,7 @@ nothing to install.
 The page is `index.html`. Each section is marked with a comment.
 
 - **Work:** the lead project is the full-width `feature` block, two sit in
-  `pair` below it with inline SVG illustrations, and one closes as a `slim` row.
+  `pair` below it with inline SVG illustrations, and two close as `slim` rows.
 - **Teaching:** four cards. Three play clips from `media/`, recorded from the
   lessons themselves (MP4 plus a JPG shown before playback). Each
   links to its live page.

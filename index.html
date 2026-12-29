@@ -148,6 +148,7 @@ section h2 { margin-bottom: 40px; }
 .slim { display: grid; grid-template-columns: 166px 3fr 6fr; align-items: center; gap: 16px 40px; margin-top: 24px; padding: 28px 32px; }
 .slim .tags { margin-top: 8px; }
 .slim h3 { margin-bottom: 0; }
+.langs text { font: 400 13px var(--mono); fill: var(--muted); }
 
 .teach { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .teach .project { overflow: hidden; }
@@ -496,6 +497,21 @@ footer.site a:hover { color: var(--accent); }
     </div>
 
     <article class="project slim">
+      <!-- transcripts in three languages; amber is the segment a person corrected -->
+      <svg class="audio langs" viewBox="0 0 166 60" aria-hidden="true"><text x="0" y="13">es</text><text x="0" y="34">ar</text><text x="0" y="55">zh</text><g class="draw"><rect class="glyph" x="34" y="6" width="118" height="7" rx="3"/><rect class="hot" x="34" y="27" width="132" height="7" rx="3"/><rect class="glyph" x="34" y="48" width="96" height="7" rx="3"/></g></svg>
+      <div>
+        <h3><a href="https://github.com/mmorrisj/Lingua-Flow">LinguaFlow</a></h3>
+        <ul class="tags"><li>Speech-to-text</li><li>LLMs</li><li>PostgreSQL</li></ul>
+      </div>
+      <p>
+        A workbench for linguists. It transcribes audio and video, detects the
+        language, and splits the result into segments a person can correct. The
+        corrected text exports as data for fine-tuning, and each language can use
+        its own model, hosted or local.
+      </p>
+    </article>
+
+    <article class="project slim">
       <svg class="audio" viewBox="0 0 166 60" aria-hidden="true"><g class="hot wave"><rect x="0" y="23" width="7" height="14" rx="3"/><rect x="14" y="15" width="7" height="30" rx="3"/><rect x="28" y="6" width="7" height="48" rx="3"/><rect x="42" y="17" width="7" height="26" rx="3"/><rect x="56" y="0" width="7" height="60" rx="3"/><rect x="70" y="11" width="7" height="38" rx="3"/><rect x="84" y="20" width="7" height="20" rx="3"/><rect x="98" y="7" width="7" height="46" rx="3"/><rect x="112" y="14" width="7" height="32" rx="3"/><rect x="126" y="24" width="7" height="12" rx="3"/><rect x="140" y="18" width="7" height="24" rx="3"/><rect x="154" y="26" width="7" height="8" rx="3"/></g></svg>
       <div>
         <h3><a href="https://realityraincheck.com">Reality Raincheck</a></h3>
@@ -562,26 +578,26 @@ footer.site a:hover { color: var(--accent); }
   <section id="projects" class="wrap">
     <h2>The full range</h2>
     <div class="range-intro">
-      <p>45 working projects, professional and personal. 28 are public and listed below. The other 17 are private, so they appear here only as counts.</p>
+      <p>45 working projects, professional and personal. 29 are public and listed below. The other 16 are private, so they appear here only as counts.</p>
       <p class="key"><span><i></i>Public</span><span><i class="priv"></i>Private</span></p>
     </div>
     <div class="charts">
       <div>
         <h3 id="skills-h">Skills used</h3>
         <ul class="bars" aria-labelledby="skills-h">
-          <li><span>Web and mobile apps</span><span class="bar" aria-hidden="true"><i style="--n:17"></i><i class="priv" style="--n:14"></i><b>31</b></span><span class="tip">17 public, 14 private</span></li>
-          <li><span>Databases, pipelines and APIs</span><span class="bar" aria-hidden="true"><i style="--n:8"></i><i class="priv" style="--n:12"></i><b>20</b></span><span class="tip">8 public, 12 private</span></li>
-          <li><span>LLM applications</span><span class="bar" aria-hidden="true"><i style="--n:6"></i><i class="priv" style="--n:7"></i><b>13</b></span><span class="tip">6 public, 7 private</span></li>
+          <li><span>Web and mobile apps</span><span class="bar" aria-hidden="true"><i style="--n:18"></i><i class="priv" style="--n:13"></i><b>31</b></span><span class="tip">18 public, 13 private</span></li>
+          <li><span>Databases, pipelines and APIs</span><span class="bar" aria-hidden="true"><i style="--n:9"></i><i class="priv" style="--n:11"></i><b>20</b></span><span class="tip">9 public, 11 private</span></li>
+          <li><span>LLM applications</span><span class="bar" aria-hidden="true"><i style="--n:7"></i><i class="priv" style="--n:6"></i><b>13</b></span><span class="tip">7 public, 6 private</span></li>
           <li><span>Search, embeddings and RAG</span><span class="bar" aria-hidden="true"><i style="--n:7"></i><i class="priv" style="--n:3"></i><b>10</b></span><span class="tip">7 public, 3 private</span></li>
           <li><span>Interactive charts, maps and 3D</span><span class="bar" aria-hidden="true"><i style="--n:5"></i><i class="priv" style="--n:3"></i><b>8</b></span><span class="tip">5 public, 3 private</span></li>
-          <li><span>Speech and audio</span><span class="bar" aria-hidden="true"><i style="--n:4"></i><i class="priv" style="--n:4"></i><b>8</b></span><span class="tip">4 public, 4 private</span></li>
+          <li><span>Speech and audio</span><span class="bar" aria-hidden="true"><i style="--n:5"></i><i class="priv" style="--n:3"></i><b>8</b></span><span class="tip">5 public, 3 private</span></li>
           <li><span>Game development</span><span class="bar" aria-hidden="true"><i style="--n:7"></i><b>7</b></span><span class="tip">7 public, 0 private</span></li>
           <li><span>Agents and MCP</span><span class="bar" aria-hidden="true"><i style="--n:3"></i><i class="priv" style="--n:3"></i><b>6</b></span><span class="tip">3 public, 3 private</span></li>
           <li><span>Raspberry Pi and 3D printing</span><span class="bar" aria-hidden="true"><i style="--n:2"></i><i class="priv" style="--n:4"></i><b>6</b></span><span class="tip">2 public, 4 private</span></li>
           <li><span>Image and video</span><span class="bar" aria-hidden="true"><i style="--n:3"></i><i class="priv" style="--n:3"></i><b>6</b></span><span class="tip">3 public, 3 private</span></li>
           <li><span>Model training and internals</span><span class="bar" aria-hidden="true"><i style="--n:4"></i><i class="priv" style="--n:2"></i><b>6</b></span><span class="tip">4 public, 2 private</span></li>
           <li><span>Evaluation</span><span class="bar" aria-hidden="true"><i style="--n:3"></i><i class="priv" style="--n:2"></i><b>5</b></span><span class="tip">3 public, 2 private</span></li>
-          <li><span>Text analytics and translation</span><span class="bar" aria-hidden="true"><i style="--n:2"></i><i class="priv" style="--n:2"></i><b>4</b></span><span class="tip">2 public, 2 private</span></li>
+          <li><span>Text analytics and translation</span><span class="bar" aria-hidden="true"><i style="--n:3"></i><i class="priv" style="--n:1"></i><b>4</b></span><span class="tip">3 public, 1 private</span></li>
         </ul>
       </div>
       <div>
@@ -590,7 +606,7 @@ footer.site a:hover { color: var(--accent); }
           <li><span>Education</span><span class="bar" aria-hidden="true"><i style="--n:8"></i><i class="priv" style="--n:3"></i><b>11</b></span><span class="tip">8 public, 3 private</span></li>
           <li><span>Media and audio</span><span class="bar" aria-hidden="true"><i style="--n:4"></i><i class="priv" style="--n:4"></i><b>8</b></span><span class="tip">4 public, 4 private</span></li>
           <li><span>Games</span><span class="bar" aria-hidden="true"><i style="--n:7"></i><b>7</b></span><span class="tip">7 public, 0 private</span></li>
-          <li><span>Research and analysis</span><span class="bar" aria-hidden="true"><i style="--n:1"></i><i class="priv" style="--n:5"></i><b>6</b></span><span class="tip">1 public, 5 private</span></li>
+          <li><span>Research and analysis</span><span class="bar" aria-hidden="true"><i style="--n:2"></i><i class="priv" style="--n:4"></i><b>6</b></span><span class="tip">2 public, 4 private</span></li>
           <li><span>Developer tools</span><span class="bar" aria-hidden="true"><i style="--n:4"></i><i class="priv" style="--n:1"></i><b>5</b></span><span class="tip">4 public, 1 private</span></li>
           <li><span>Home and family</span><span class="bar" aria-hidden="true"><i style="--n:2"></i><i class="priv" style="--n:2"></i><b>4</b></span><span class="tip">2 public, 2 private</span></li>
           <li><span>Other</span><span class="bar" aria-hidden="true"><i style="--n:2"></i><i class="priv" style="--n:2"></i><b>4</b></span><span class="tip">2 public, 2 private</span></li>
@@ -637,6 +653,7 @@ footer.site a:hover { color: var(--accent); }
         <h3>Research and analysis</h3>
         <ul>
           <li><b>Soft Power Analytics</b><span>Tracks soft-power activity in the news, traced to its sources</span><span class="links"><a href="https://github.com/mmorrisj/SoftPower_Analytics" aria-label="Soft Power Analytics, code">Code</a></span></li>
+          <li><b>LinguaFlow</b><span>Transcribes speech and lets a linguist correct each segment</span><span class="links"><a href="https://github.com/mmorrisj/Lingua-Flow" aria-label="LinguaFlow, code">Code</a></span></li>
         </ul>
       </div>
       <div class="group">
