@@ -13,6 +13,10 @@ The page is `index.html`. Each section is marked with a comment.
 - **Teaching:** four cards. Three play clips from `media/`, recorded from the
   lessons themselves (MP4 plus a JPG shown before playback). Two link to their
   repos; swap in the live demo URLs if you prefer.
+- **Projects:** two bar charts and a list of every public project. The counts
+  are typed into the page, so update them by hand when projects are added:
+  `--n` sets each bar's length, and the total and the hover text sit beside it.
+  Private projects are counted but never named.
 - **LinkedIn:** there is a `TODO` in the footer where the link belongs.
 - **Colors and fonts:** CSS custom properties at the top of the `<style>` block.
   The site is dark for everyone. The accent is also written directly into a few
