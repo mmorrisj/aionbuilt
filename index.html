@@ -239,8 +239,9 @@ footer.site a:hover { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
-  *, *::before, *::after { animation: none !important; }
-  .pulse, .back, .flow, .toggle { display: none; }
+  /* Still by default; pressing "Play motion" adds .play and opts back in. */
+  html:not(.play) * { animation: none !important; }
+  html:not(.play) :is(.pulse, .back, .flow) { display: none; }
 }
 </style>
 </head>
@@ -570,32 +571,37 @@ footer.site a:hover { color: var(--accent); }
 
 <script>
 // One switch for all motion. The page has several buttons for it, kept in step.
-// Clips play only while on screen, and never for visitors who prefer less motion.
+// Visitors who prefer reduced motion start with everything still, and can press
+// Play. Clips play only while on screen.
 const root = document.documentElement;
 const toggles = document.querySelectorAll('.toggle');
 const videos = document.querySelectorAll('video');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const visible = new Set();
+let playing;
 
 function sync() {
-  const still = root.classList.contains('paused') || reduced.matches;
-  videos.forEach(v => (visible.has(v) && !still) ? v.play().catch(() => {}) : v.pause());
+  videos.forEach(v => (playing && visible.has(v)) ? v.play().catch(() => {}) : v.pause());
 }
+function setPlaying(on) {
+  playing = on;
+  root.classList.toggle('play', on);
+  root.classList.toggle('paused', !on);
+  toggles.forEach(t => { t.textContent = on ? 'Pause motion' : 'Play motion'; });
+  sync();
+}
+
 const seen = new IntersectionObserver(entries => {
   entries.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
   sync();
 }, { threshold: .25 });
 videos.forEach(v => seen.observe(v));
-reduced.addEventListener('change', sync);
-
 toggles.forEach(t => {
   t.hidden = false;
-  t.addEventListener('click', () => {
-    const paused = root.classList.toggle('paused');
-    toggles.forEach(b => { b.textContent = paused ? 'Play motion' : 'Pause motion'; });
-    sync();
-  });
+  t.addEventListener('click', () => setPlaying(!playing));
 });
+reduced.addEventListener('change', () => setPlaying(!reduced.matches));
+setPlaying(!reduced.matches);
 </script>
 </body>
 </html>
