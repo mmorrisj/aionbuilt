@@ -70,7 +70,7 @@ svg { display: block; }
 /* The brand already contains the category: AIon. Let it do the work. */
 .wordmark .ai { color: var(--accent); }
 .wordmark .co { color: var(--muted); font-weight: 400; }
-nav.site { display: flex; gap: 28px; }
+nav.site { display: flex; flex-wrap: wrap; gap: 0 28px; }
 nav.site a { color: var(--muted); text-decoration: none; font-size: 1rem; padding: 8px 0; }
 nav.site a:hover { color: var(--text); }
 
@@ -104,9 +104,11 @@ nav.site a:hover { color: var(--text); }
 .back { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 12 200; stroke-dashoffset: 13; animation: back 5s ease-in-out infinite; animation-delay: var(--d); }
 @keyframes run { to { stroke-dashoffset: -101; } }
 @keyframes back { 70%, 100% { stroke-dashoffset: -101; } }
-.paused .pulse, .paused .back { animation-play-state: paused; }
-.toggle { position: absolute; right: 0; bottom: 0; background: none; border: 0; color: var(--muted); font: 400 .75rem var(--mono); padding: 12px 0; cursor: pointer; }
+.paused * { animation-play-state: paused !important; }
+.toggle { white-space: nowrap; background: none; border: 0; color: var(--muted); font: 400 .75rem var(--mono); padding: 12px 0; cursor: pointer; }
 .toggle:hover { color: var(--text); }
+.trace .toggle { position: absolute; right: 0; bottom: 0; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
 
 /* --- numbers ------------------------------------------------------------- */
 .numbers { border-block: 1px solid var(--border); }
@@ -143,6 +145,16 @@ section h2 { margin-bottom: 40px; }
 .pair .art svg { width: 100%; height: auto; }
 .pair .body { padding: 28px 32px 30px; flex: 1; display: flex; flex-direction: column; }
 .pair .tags { margin-top: auto; padding-top: 24px; }
+.slim { display: grid; grid-template-columns: 166px 3fr 6fr; align-items: center; gap: 16px 40px; margin-top: 24px; padding: 28px 32px; }
+.slim .tags { margin-top: 8px; }
+.slim h3 { margin-bottom: 0; }
+
+.teach { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.teach .project { overflow: hidden; }
+.teach .art { border-bottom: 1px solid var(--border); aspect-ratio: 2; background: #060a13; }
+.teach .art > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.teach .body { padding: 28px 32px 30px; }
+.lbl text { font: 400 16px var(--mono); fill: var(--text); text-anchor: middle; }
 .panel { fill: var(--bg); stroke: var(--dim); stroke-width: 1.5; }
 
 /* --- capabilities: one connected sequence --------------------------------- */
@@ -166,12 +178,37 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
 footer.site a { color: var(--muted); }
 footer.site a:hover { color: var(--accent); }
 
+/* --- illustration motion ---------------------------------------------------
+   Every drawing is complete when still; these only add movement to it. */
+.flow { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 10 200; stroke-dashoffset: 11; animation: flow 4s ease-in-out infinite; }
+.glow > * { animation: glow 4s ease-in-out infinite; }
+.type > * { animation: glow 1.4s ease-in-out infinite; }
+.gather > * { animation: gather 6s ease-in-out infinite; }
+.grow > *, .wave > *, .draw > * { transform-box: fill-box; }
+.grow > * { transform-origin: bottom; animation: grow 6s ease-in-out infinite; }
+.wave > * { transform-origin: center; animation: wave 1.6s ease-in-out infinite alternate; }
+.draw > * { transform-origin: left; animation: draw 4s ease-in-out infinite; }
+:is(.glow, .type, .gather, .grow, .wave, .draw) > :nth-child(2) { animation-delay: .25s; }
+:is(.glow, .type, .gather, .grow, .wave, .draw) > :nth-child(3) { animation-delay: .5s; }
+:is(.glow, .gather, .grow, .wave) > :nth-child(4) { animation-delay: .15s; }
+:is(.glow, .gather, .grow, .wave) > :nth-child(5) { animation-delay: .6s; }
+:is(.glow, .grow, .wave) > :nth-child(6) { animation-delay: .35s; }
+.wave > :nth-child(3n + 7) { animation-delay: .8s; }
+.wave > :nth-child(3n + 8) { animation-delay: .1s; }
+@keyframes flow { 60%, 100% { stroke-dashoffset: -101; } }
+@keyframes glow { 0%, 100% { opacity: .25; } 40%, 70% { opacity: 1; } }
+@keyframes gather { 0%, 100% { transform: translate(var(--x), var(--y)); opacity: .4; } 35%, 80% { transform: none; opacity: 1; } }
+@keyframes grow { 0%, 100% { transform: scaleY(.12); } 35%, 85% { transform: none; } }
+@keyframes wave { from { transform: scaleY(.35); } to { transform: none; } }
+@keyframes draw { 0%, 25% { transform: scaleX(0); } 55%, 95% { transform: none; } 100% { transform: scaleX(0); } }
+
 /* --- smaller screens ----------------------------------------------------- */
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-block: 32px 56px; }
   .trace { max-width: 560px; width: 100%; margin-inline: auto; }
   .feature .intro { grid-template-columns: 1fr; padding: 32px 24px; }
   .steps { grid-template-columns: 1fr 1fr; }
+  .teach { grid-template-columns: 1fr; }
   .steps li:nth-child(3) { border-left: 0; }
   .steps li:nth-child(n+3) { border-top: 1px solid var(--border); }
   section { padding-top: 80px; }
@@ -179,9 +216,12 @@ footer.site a:hover { color: var(--accent); }
 @media (max-width: 700px) {
   .trace text { font-size: 22px; }
   .trace .num { font-size: 17px; }
-  .toggle { bottom: -44px; }
-  nav.site { gap: 22px; }
+  .trace .toggle { bottom: -44px; }
+  nav.site { gap: 0 20px; }
   .pair { grid-template-columns: 1fr; }
+  .slim { grid-template-columns: 1fr; padding-inline: 24px; }
+  .audio { width: 166px; }
+  .teach .body { padding-inline: 24px; }
   .pair .art, .pair .body { padding-inline: 24px; }
   .steps li { padding: 18px 16px; }
   .numbers dl { grid-template-columns: 1fr; }
@@ -199,7 +239,8 @@ footer.site a:hover { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
-  .pulse, .back, .toggle { display: none; }
+  *, *::before, *::after { animation: none !important; }
+  .pulse, .back, .flow, .toggle { display: none; }
 }
 </style>
 </head>
@@ -211,6 +252,7 @@ footer.site a:hover { color: var(--accent); }
   <a class="wordmark" href="/"><span class="ai">AI</span>on <span class="co">Innovations</span></a>
   <nav class="site" aria-label="Primary">
     <a href="#work">Work</a>
+    <a href="#teaching">Teaching</a>
     <a href="#capabilities">Capabilities</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -235,7 +277,7 @@ footer.site a:hover { color: var(--accent); }
       </div>
     </div>
 
-    <figure class="trace" id="trace">
+    <figure class="trace">
       <svg viewBox="0 0 600 640" role="img" aria-label="Diagram: scattered documents flow through embed, retrieve, and infer stages into an answer. Three citations in the answer trace back to the source documents they came from.">
         <defs>
           <g id="doc">
@@ -312,7 +354,7 @@ footer.site a:hover { color: var(--accent); }
           <text class="num" x="159" y="517">1</text><text class="num" x="159" y="557">2</text><text class="num" x="441" y="597">3</text>
         </g>
       </svg>
-      <button class="toggle" id="toggle" type="button" hidden>Pause</button>
+      <button class="toggle" type="button" hidden>Pause motion</button>
     </figure>
   </div>
 
@@ -325,10 +367,10 @@ footer.site a:hover { color: var(--accent); }
     </dl>
   </div>
 
-  <!-- WORK: the lead project gets the full width; the other two sit below it.
-       Selection beats completeness: keep it to three. -->
+  <!-- WORK: the lead project gets the full width, two sit below it, and one
+       closes as a slim row. Selection beats completeness: keep it short. -->
   <section id="work" class="wrap">
-    <h2>Selected work</h2>
+    <div class="head"><h2>Selected work</h2><button class="toggle" type="button" hidden>Pause motion</button></div>
 
     <article class="project feature">
       <div class="intro">
@@ -347,22 +389,22 @@ footer.site a:hover { color: var(--accent); }
       <ol class="steps">
         <li>
           <svg viewBox="0 0 220 110" aria-hidden="true"><g class="glyph">
-            <circle cx="20" cy="18" r="4"/><circle class="hot" cx="56" cy="18" r="6"/><circle cx="92" cy="18" r="4"/><circle cx="128" cy="18" r="4"/><circle cx="164" cy="18" r="4"/><circle class="hot" cx="200" cy="18" r="6"/>
-            <circle cx="20" cy="43" r="4"/><circle cx="56" cy="43" r="4"/><circle cx="92" cy="43" r="4"/><circle class="hot" cx="128" cy="43" r="6"/><circle cx="164" cy="43" r="4"/><circle cx="200" cy="43" r="4"/>
-            <circle class="hot" cx="20" cy="68" r="6"/><circle cx="56" cy="68" r="4"/><circle cx="92" cy="68" r="4"/><circle cx="128" cy="68" r="4"/><circle class="hot" cx="164" cy="68" r="6"/><circle cx="200" cy="68" r="4"/>
-            <circle cx="20" cy="93" r="4"/><circle cx="56" cy="93" r="4"/><circle class="hot" cx="92" cy="93" r="6"/><circle cx="128" cy="93" r="4"/><circle cx="164" cy="93" r="4"/><circle cx="200" cy="93" r="4"/></g></svg>
+            <circle cx="20" cy="18" r="4"/><circle cx="92" cy="18" r="4"/><circle cx="128" cy="18" r="4"/><circle cx="164" cy="18" r="4"/>
+            <circle cx="20" cy="43" r="4"/><circle cx="56" cy="43" r="4"/><circle cx="92" cy="43" r="4"/><circle cx="164" cy="43" r="4"/><circle cx="200" cy="43" r="4"/>
+            <circle cx="56" cy="68" r="4"/><circle cx="92" cy="68" r="4"/><circle cx="128" cy="68" r="4"/><circle cx="200" cy="68" r="4"/>
+            <circle cx="20" cy="93" r="4"/><circle cx="56" cy="93" r="4"/><circle cx="128" cy="93" r="4"/><circle cx="164" cy="93" r="4"/><circle cx="200" cy="93" r="4"/></g><g class="glow"><circle class="hot" cx="56" cy="18" r="6"/><circle class="hot" cx="200" cy="18" r="6"/><circle class="hot" cx="128" cy="43" r="6"/><circle class="hot" cx="20" cy="68" r="6"/><circle class="hot" cx="164" cy="68" r="6"/><circle class="hot" cx="92" cy="93" r="6"/></g></svg>
           Salience gating
         </li>
         <li>
-          <svg viewBox="0 0 220 110" aria-hidden="true"><path class="ln" d="M24 20 164 55M24 55h140M24 90l140-35"/><g fill="#171511" stroke="#6f675a" stroke-width="1.5"><rect x="12" y="11" width="64" height="18" rx="9"/><rect x="12" y="46" width="48" height="18" rx="9"/><rect x="12" y="81" width="74" height="18" rx="9"/></g><rect class="hot" x="144" y="43" width="64" height="24" rx="12"/></svg>
+          <svg viewBox="0 0 220 110" aria-hidden="true"><path class="ln" d="M24 20 164 55M24 55h140M24 90l140-35"/><path class="flow" pathLength="100" d="M50 26 164 55"/><path class="flow" pathLength="100" style="animation-delay:.3s" d="M50 55h114"/><path class="flow" pathLength="100" style="animation-delay:.6s" d="M50 84l114-29"/><g fill="#171511" stroke="#6f675a" stroke-width="1.5"><rect x="12" y="11" width="64" height="18" rx="9"/><rect x="12" y="46" width="48" height="18" rx="9"/><rect x="12" y="81" width="74" height="18" rx="9"/></g><rect class="hot" x="144" y="43" width="64" height="24" rx="12"/></svg>
           Entity resolution
         </li>
         <li>
-          <svg viewBox="0 0 220 110" aria-hidden="true"><circle class="ln" cx="50" cy="42" r="32"/><circle class="ln on" cx="126" cy="66" r="38"/><circle class="ln" cx="190" cy="30" r="22"/><g class="glyph"><circle cx="40" cy="32" r="4"/><circle cx="60" cy="38" r="4"/><circle cx="46" cy="56" r="4"/><circle cx="184" cy="24" r="4"/><circle cx="197" cy="36" r="4"/></g><g class="hot"><circle cx="110" cy="56" r="5"/><circle cx="132" cy="46" r="5"/><circle cx="144" cy="68" r="5"/><circle cx="122" cy="78" r="5"/><circle cx="106" cy="76" r="5"/></g></svg>
+          <svg viewBox="0 0 220 110" aria-hidden="true"><circle class="ln" cx="50" cy="42" r="32"/><circle class="ln on" cx="126" cy="66" r="38"/><circle class="ln" cx="190" cy="30" r="22"/><g class="glyph"><circle cx="40" cy="32" r="4"/><circle cx="60" cy="38" r="4"/><circle cx="46" cy="56" r="4"/><circle cx="184" cy="24" r="4"/><circle cx="197" cy="36" r="4"/></g><g class="hot gather"><circle style="--x:-40px;--y:34px" cx="110" cy="56" r="5"/><circle style="--x:22px;--y:-36px" cx="132" cy="46" r="5"/><circle style="--x:50px;--y:22px" cx="144" cy="68" r="5"/><circle style="--x:52px;--y:20px" cx="122" cy="78" r="5"/><circle style="--x:-86px;--y:18px" cx="106" cy="76" r="5"/></g></svg>
           Event clustering
         </li>
         <li>
-          <svg viewBox="0 0 220 110" aria-hidden="true"><g class="glyph"><rect x="12" y="72" width="22" height="28"/><rect x="47" y="58" width="22" height="42"/><rect x="82" y="80" width="22" height="20"/><rect class="hot" x="117" y="12" width="22" height="88"/><rect x="152" y="50" width="22" height="50"/><rect class="hot" x="187" y="28" width="22" height="72"/></g><path class="ln" d="M4 101h212"/></svg>
+          <svg viewBox="0 0 220 110" aria-hidden="true"><g class="glyph grow"><rect x="12" y="72" width="22" height="28"/><rect x="47" y="58" width="22" height="42"/><rect x="82" y="80" width="22" height="20"/><rect class="hot" x="117" y="12" width="22" height="88"/><rect x="152" y="50" width="22" height="50"/><rect class="hot" x="187" y="28" width="22" height="72"/></g><path class="ln" d="M4 101h212"/></svg>
           Materiality scoring
         </li>
       </ol>
@@ -373,19 +415,20 @@ footer.site a:hover { color: var(--accent); }
         <div class="art">
           <!-- student question, checked, answered with a hint, checked again -->
           <svg viewBox="0 0 480 170" aria-hidden="true">
-            <path class="ln" d="M150 52h330M330 122H0"/>
+            <path class="ln" d="M150 52h330M330 122H0"/><path class="flow" pathLength="100" d="M196 52h284"/><path class="flow" pathLength="100" style="animation-delay:2s" d="M284 122H0"/>
             <path class="panel" d="M12 24h176a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H40L22 96V80H12a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8z"/>
             <g class="glyph"><rect x="24" y="40" width="148" height="6" rx="3"/><rect x="24" y="56" width="96" height="6" rx="3"/></g>
             <path d="M292 92h176a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8h-10v16l-18-16H292a8 8 0 0 1-8-8v-40a8 8 0 0 1 8-8z" fill="#2b2110" stroke="#f2b140" stroke-width="1.5"/>
             <text x="304" y="126" font-size="16" fill="#f2b140" style="font-family:var(--mono)">hint</text>
-            <g class="hot"><circle cx="384" cy="120" r="4"/><circle cx="402" cy="120" r="4"/><circle cx="420" cy="120" r="4"/></g>
+            <g class="hot type"><circle cx="384" cy="120" r="4"/><circle cx="402" cy="120" r="4"/><circle cx="420" cy="120" r="4"/></g>
             <g fill="#171511" stroke="#f4efe6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="340" cy="52" r="17"/><path fill="none" d="m332 52 6 6 10-11"/><circle cx="140" cy="122" r="17"/><path fill="none" d="m132 122 6 6 10-11"/></g>
           </svg>
         </div>
         <div class="body">
           <h3><a href="https://github.com/mmorrisj/KidConverse">StudyBuddy AI</a></h3>
           <p>
-            Socratic tutoring for ages 8–13 that gives hints rather than answers.
+            Socratic tutoring for grades K–8 that gives hints rather than answers, with
+            spaced-repetition practice aligned to Virginia's state standards.
             Moderation runs on both student input and model output, with daily parent
             summaries and safety alerts. An eval suite covering jailbreak attempts
             gates every prompt and model change before it ships.
@@ -396,24 +439,86 @@ footer.site a:hover { color: var(--accent); }
 
       <article class="project">
         <div class="art">
-          <!-- podcast audio becoming a web page -->
+          <!-- search returns short snippets; fetch opens the one that matters -->
           <svg viewBox="0 0 480 170" aria-hidden="true">
-            <g class="hot"><rect x="4" y="72" width="7" height="26" rx="3"/><rect x="18" y="56" width="7" height="58" rx="3"/><rect x="32" y="36" width="7" height="98" rx="3"/><rect x="46" y="60" width="7" height="50" rx="3"/><rect x="60" y="22" width="7" height="126" rx="3"/><rect x="74" y="48" width="7" height="74" rx="3"/><rect x="88" y="66" width="7" height="38" rx="3"/><rect x="102" y="40" width="7" height="90" rx="3"/><rect x="116" y="54" width="7" height="62" rx="3"/><rect x="130" y="74" width="7" height="22" rx="3"/><rect x="144" y="62" width="7" height="46" rx="3"/><rect x="158" y="78" width="7" height="14" rx="3"/></g>
-            <path class="ln" d="M182 85h50m-9-8 9 8-9 8"/>
-            <rect class="panel" x="252" y="10" width="222" height="150" rx="6"/><path class="ln" d="M252 34h222"/>
-            <g class="glyph"><circle cx="266" cy="22" r="3.5"/><circle cx="279" cy="22" r="3.5"/><circle cx="292" cy="22" r="3.5"/><rect x="316" y="55" width="128" height="6" rx="3"/><rect x="316" y="67" width="82" height="6" rx="3"/><rect x="316" y="91" width="112" height="6" rx="3"/><rect x="316" y="103" width="94" height="6" rx="3"/><rect x="316" y="127" width="134" height="6" rx="3"/><rect x="316" y="139" width="70" height="6" rx="3"/></g>
-            <g class="hot"><path d="m276 53 20 11-20 11zM276 89l20 11-20 11zM276 125l20 11-20 11z"/></g>
+            <g class="panel"><rect x="4" y="14" width="190" height="38" rx="6"/><rect x="4" y="66" width="190" height="38" rx="6" style="fill:#2b2110;stroke:var(--accent)"/><rect x="4" y="118" width="190" height="38" rx="6"/></g>
+            <g class="glyph"><rect x="20" y="30" width="60" height="6" rx="3"/><rect class="hot" x="86" y="30" width="26" height="6" rx="3"/><rect x="118" y="30" width="56" height="6" rx="3"/><rect x="20" y="134" width="88" height="6" rx="3"/><rect class="hot" x="114" y="134" width="22" height="6" rx="3"/><rect x="142" y="134" width="34" height="6" rx="3"/></g>
+            <g class="hot"><rect x="20" y="82" width="34" height="6" rx="3"/><rect x="60" y="82" width="48" height="6" rx="3"/><rect x="114" y="82" width="62" height="6" rx="3"/></g>
+            <path class="ln on" d="M194 85h84m-9-8 9 8-9 8"/><path class="flow" pathLength="100" d="M194 85h84"/>
+            <rect class="panel" x="290" y="8" width="184" height="154" rx="6" style="stroke:var(--accent)"/>
+            <g class="glyph"><rect x="308" y="28" width="148" height="6" rx="3"/><rect x="308" y="44" width="120" height="6" rx="3"/><rect x="308" y="120" width="140" height="6" rx="3"/><rect x="308" y="136" width="84" height="6" rx="3"/></g><g class="draw"><rect class="hot" x="308" y="66" width="148" height="6" rx="3"/><rect class="hot" x="308" y="82" width="134" height="6" rx="3"/><rect class="hot" x="308" y="98" width="96" height="6" rx="3"/></g>
           </svg>
         </div>
         <div class="body">
-          <h3><a href="https://realityraincheck.com">Reality Raincheck</a></h3>
+          <h3><a href="https://github.com/mmorrisj/corpus_mcp">corpus-mcp</a></h3>
           <p>
-            A WordPress site rebuilt as a static Astro build for an owner who doesn't
-            touch code. Episodes pull from the podcast RSS feed at build time, so the
-            site stays current on its own; GitHub Actions deploys over SFTP to staging
-            and production, with the original site retained as a rollback path.
+            An MCP server that lets an AI agent search a folder of documents, with no
+            model download, API key, or vector database. Search returns short snippets
+            centered on the match, and a separate fetch opens the passage the agent
+            picks, so it spends context only where the detail matters.
           </p>
-          <ul class="tags"><li>Astro</li><li>GitHub Actions</li><li>Static</li></ul>
+          <ul class="tags"><li>Python</li><li>MCP</li><li>Agents</li></ul>
+        </div>
+      </article>
+    </div>
+
+    <article class="project slim">
+      <svg class="audio" viewBox="0 0 166 60" aria-hidden="true"><g class="hot wave"><rect x="0" y="23" width="7" height="14" rx="3"/><rect x="14" y="15" width="7" height="30" rx="3"/><rect x="28" y="6" width="7" height="48" rx="3"/><rect x="42" y="17" width="7" height="26" rx="3"/><rect x="56" y="0" width="7" height="60" rx="3"/><rect x="70" y="11" width="7" height="38" rx="3"/><rect x="84" y="20" width="7" height="20" rx="3"/><rect x="98" y="7" width="7" height="46" rx="3"/><rect x="112" y="14" width="7" height="32" rx="3"/><rect x="126" y="24" width="7" height="12" rx="3"/><rect x="140" y="18" width="7" height="24" rx="3"/><rect x="154" y="26" width="7" height="8" rx="3"/></g></svg>
+      <div>
+        <h3><a href="https://realityraincheck.com">Reality Raincheck</a></h3>
+        <ul class="tags"><li>Astro</li><li>GitHub Actions</li><li>Static</li></ul>
+      </div>
+      <p>
+        A WordPress site rebuilt as a static Astro build for an owner who doesn't
+        touch code. Episodes pull from the podcast RSS feed at build time, so the
+        site stays current on its own.
+      </p>
+    </article>
+  </section>
+
+  <!-- TEACHING: the clips are recordings of the lessons themselves. -->
+  <section id="teaching" class="wrap">
+    <div class="head"><h2>Teaching how AI works</h2><button class="toggle" type="button" hidden>Pause motion</button></div>
+    <div class="teach">
+      <article class="project">
+        <div class="art"><video src="media/agent-swarm.mp4" poster="media/agent-swarm.jpg" width="960" height="480" muted loop playsinline preload="none" aria-label="Recording: an orchestrator agent hands work to four subagents, then collects their results."></video></div>
+        <div class="body">
+          <h3><a href="https://github.com/mmorrisj/AgentSwarmViz">Subagents and Agent Swarms</a></h3>
+          <p>Animated 3D lessons on how AI agents hand work to each other, paired with ten hands-on terminal labs. Here, four subagents work in parallel and report back.</p>
+          <ul class="tags"><li>3D lessons</li><li>Terminal labs</li></ul>
+        </div>
+      </article>
+      <article class="project">
+        <div class="art"><video src="media/inside-model.mp4" poster="media/inside-model.jpg" width="960" height="480" muted loop playsinline preload="none" aria-label="Recording: the word it draws 81 percent of its attention from the word trophy."></video></div>
+        <div class="body">
+          <h3><a href="https://github.com/mmorrisj/VizTransformers">Inside the Model</a></h3>
+          <p>Nine 3D lessons that follow one sentence through a real language model. Here, the model works out that “it” means the trophy, not the suitcase.</p>
+          <ul class="tags"><li>3D lessons</li><li>Notebooks</li></ul>
+        </div>
+      </article>
+      <article class="project">
+        <div class="art">
+          <svg viewBox="-90 0 660 330" role="img" aria-label="A model at the center of a ring of six parts: interface, instructions, context, tools, permissions, and memory.">
+            <ellipse class="ln" cx="240" cy="165" rx="166" ry="122" stroke-dasharray="3 6"/>
+            <path class="flow" pathLength="100" style="animation-duration:6s" d="M240 43C332 43 406 98 406 165S332 287 240 287 74 232 74 165 148 43 240 43"/>
+            <path class="ln" d="M240 43v244M96 104l288 122M96 226l288-122"/>
+            <g class="panel"><rect x="180" y="24" width="120" height="38" rx="19"/><rect x="324" y="85" width="148" height="38" rx="19"/><rect x="340" y="207" width="116" height="38" rx="19"/><rect x="190" y="268" width="100" height="38" rx="19"/><rect x="8" y="207" width="148" height="38" rx="19"/><rect x="32" y="85" width="100" height="38" rx="19"/></g>
+            <rect x="180" y="132" width="120" height="66" rx="8" fill="#2b2110" stroke="#f2b140" stroke-width="2"/>
+            <g class="lbl"><text x="240" y="48">interface</text><text x="398" y="109">instructions</text><text x="398" y="231">context</text><text x="240" y="292">tools</text><text x="82" y="231">permissions</text><text x="82" y="109">memory</text><text x="240" y="170" style="fill:var(--accent)">model</text></g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a href="https://mmorrisj.github.io/VisualizeAgenticDev/">Inside the Harness</a></h3>
+          <p>What turns a model that only predicts text into an agent that gets work done. Fourteen sections cover the agent loop, context windows, token costs, guardrails, and checking the answer.</p>
+          <ul class="tags"><li>Interactive course</li><li>Best on desktop</li></ul>
+        </div>
+      </article>
+      <article class="project">
+        <div class="art"><video src="media/word-map.mp4" poster="media/word-map.jpg" width="960" height="480" muted loop playsinline preload="none" aria-label="Recording: a rotating 3D cloud of words, grouped into clusters such as animals, food, and places."></video></div>
+        <div class="body">
+          <h3><a href="https://mmorrisj.github.io/VizEmbedding/">Word Embedding Map</a></h3>
+          <p>A 3D map of 278 words placed by meaning. Search “something to eat” and it finds pizza and soup.</p>
+          <ul class="tags"><li>3D map</li><li>Runs in the browser</li></ul>
         </div>
       </article>
     </div>
@@ -464,12 +569,32 @@ footer.site a:hover { color: var(--accent); }
 </footer>
 
 <script>
-// Lets visitors stop the hero animation. Without JavaScript it simply plays.
-const toggle = document.getElementById('toggle');
-toggle.hidden = false;
-toggle.addEventListener('click', () => {
-  const paused = document.getElementById('trace').classList.toggle('paused');
-  toggle.textContent = paused ? 'Play' : 'Pause';
+// One switch for all motion. The page has several buttons for it, kept in step.
+// Clips play only while on screen, and never for visitors who prefer less motion.
+const root = document.documentElement;
+const toggles = document.querySelectorAll('.toggle');
+const videos = document.querySelectorAll('video');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const visible = new Set();
+
+function sync() {
+  const still = root.classList.contains('paused') || reduced.matches;
+  videos.forEach(v => (visible.has(v) && !still) ? v.play().catch(() => {}) : v.pause());
+}
+const seen = new IntersectionObserver(entries => {
+  entries.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
+  sync();
+}, { threshold: .25 });
+videos.forEach(v => seen.observe(v));
+reduced.addEventListener('change', sync);
+
+toggles.forEach(t => {
+  t.hidden = false;
+  t.addEventListener('click', () => {
+    const paused = root.classList.toggle('paused');
+    toggles.forEach(b => { b.textContent = paused ? 'Play motion' : 'Pause motion'; });
+    sync();
+  });
 });
 </script>
 </body>
