@@ -6,17 +6,20 @@ nothing to install.
 
 ## Editing
 
-Everything is in `index.html`, marked with `TODO` comments in the order worth
-filling in:
+The page is `index.html`. Each section is marked with a comment.
 
-1. **Hero** — your name and one sentence on what you build. Specific beats broad.
-2. **Selected work** — three sharp projects, each linked to a repo or live demo.
-   Duplicate an `<article class="project">` block to add another.
-3. **Contact** — LinkedIn URL.
+- **Work:** the lead project is the full-width `feature` block; the other two
+  sit in `pair` below it, each with an inline SVG illustration.
+- **LinkedIn:** there is a `TODO` in the footer where the link belongs.
+- **Colors and fonts:** CSS custom properties at the top of the `<style>` block.
+  The site is dark for everyone. The accent is also written directly into a few
+  SVG shapes, `favicon.svg`, and the two PNGs, so search for `#f2b140` when
+  changing it.
+- **Hero animation:** plain CSS. It has a pause button and stays still for
+  visitors who ask for reduced motion.
 
-Styling is a set of CSS custom properties at the top of the `<style>` block.
-Change `--accent` to re-skin the page; light and dark both derive from those
-tokens, so they stay in sync.
+`fonts/` holds self-hosted, openly licensed (SIL OFL) typefaces. `og.png` is the
+preview shown when the link is shared; replace it if the headline changes.
 
 ## Deploying
 
