@@ -157,6 +157,32 @@ section h2 { margin-bottom: 40px; }
 .lbl text { font: 400 16px var(--mono); fill: var(--text); text-anchor: middle; }
 .panel { fill: var(--bg); stroke: var(--dim); stroke-width: 1.5; }
 
+/* --- projects: the full range --------------------------------------------- */
+.range-intro { display: flex; justify-content: space-between; align-items: end; gap: 20px 48px; flex-wrap: wrap; margin-bottom: 44px; }
+.range-intro p { color: var(--muted); max-width: 60ch; }
+.range-intro .key { display: flex; gap: 24px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 8px; background: var(--accent); }
+.key i.priv, .bar i.priv { background: #7d7466; }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; }
+.charts h3, .group h3 { font-size: 1.5rem; }
+.bars { list-style: none; margin: 16px 0 0; padding: 0; --unit: 8px; }
+.bars li { position: relative; display: grid; grid-template-columns: 250px 1fr; align-items: center; min-height: 34px; font-size: 1rem; line-height: 1.3; }
+.bar { display: flex; align-items: center; gap: 2px; }
+.bar i { width: calc(var(--n) * var(--unit)); height: 14px; background: var(--accent); }
+.bar i:last-of-type { border-radius: 0 4px 4px 0; }
+.bar b { font-weight: 600; margin-left: 8px; }
+/* Read out to screen readers always; shown on hover. */
+.tip { position: absolute; right: 0; bottom: 100%; background: var(--surface); border: 1px solid var(--dim); border-radius: var(--radius); padding: 6px 12px; opacity: 0; pointer-events: none; z-index: 1; }
+.bars li:hover .tip { opacity: 1; }
+.note { color: var(--muted); font-size: 1rem; margin-top: 28px; max-width: 48ch; }
+.index { margin-top: 72px; }
+.group { display: grid; grid-template-columns: 250px 1fr; gap: 12px 24px; border-top: 1px solid var(--border); padding-block: 26px; }
+.group ul { list-style: none; margin: 0; padding: 0; }
+.group li { display: grid; grid-template-columns: 240px 1fr auto; gap: 0 24px; padding-block: 5px; line-height: 1.5; }
+.group li b { font-weight: 600; }
+.group li > span { color: var(--muted); }
+.links { display: flex; gap: 18px; }
+
 /* --- capabilities: one connected sequence --------------------------------- */
 .caps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
 .caps li { position: relative; padding: 40px 40px 0 0; }
@@ -209,6 +235,8 @@ footer.site a:hover { color: var(--accent); }
   .feature .intro { grid-template-columns: 1fr; padding: 32px 24px; }
   .steps { grid-template-columns: 1fr 1fr; }
   .teach { grid-template-columns: 1fr; }
+  .charts, .group { grid-template-columns: 1fr; }
+  .bars { --unit: 10px; }
   .steps li:nth-child(3) { border-left: 0; }
   .steps li:nth-child(n+3) { border-top: 1px solid var(--border); }
   section { padding-top: 80px; }
@@ -227,6 +255,12 @@ footer.site a:hover { color: var(--accent); }
   .numbers dl { grid-template-columns: 1fr; }
   .numbers dl > div, .numbers dl > div + div { padding: 22px 0; border-left: 0; }
   .numbers dl > div + div { border-top: 1px solid var(--border); }
+  .bars { --unit: calc((100vw - 90px) / 33); }
+  .bars li { grid-template-columns: 1fr; padding-block: 6px; gap: 4px; }
+  .group li { grid-template-columns: 1fr auto; padding-block: 10px; gap: 0 16px; }
+  .group li b { order: -2; }
+  .group li .links { order: -1; }
+  .group li > span:not(.links) { grid-column: 1 / -1; }
   /* The sequence turns to run down the page. */
   .caps { grid-template-columns: 1fr; }
   .caps li { padding: 0 0 40px 36px; }
@@ -251,6 +285,7 @@ footer.site a:hover { color: var(--accent); }
   <nav class="site" aria-label="Primary">
     <a href="#work">Work</a>
     <a href="#teaching">Teaching</a>
+    <a href="#projects">Projects</a>
     <a href="#capabilities">Capabilities</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -519,6 +554,114 @@ footer.site a:hover { color: var(--accent); }
           <ul class="tags"><li>3D map</li><li>Runs in the browser</li></ul>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- PROJECTS: counts come from a read of the repos in December 2026. Private
+       projects appear only as numbers and topics, never by name. -->
+  <section id="projects" class="wrap">
+    <h2>The full range</h2>
+    <div class="range-intro">
+      <p>45 working projects, professional and personal. 28 are public and listed below. The other 17 are private, so they appear here only as counts.</p>
+      <p class="key"><span><i></i>Public</span><span><i class="priv"></i>Private</span></p>
+    </div>
+    <div class="charts">
+      <div>
+        <h3 id="skills-h">Skills used</h3>
+        <ul class="bars" aria-labelledby="skills-h">
+          <li><span>Web and mobile apps</span><span class="bar" aria-hidden="true"><i style="--n:17"></i><i class="priv" style="--n:14"></i><b>31</b></span><span class="tip">17 public, 14 private</span></li>
+          <li><span>Databases, pipelines and APIs</span><span class="bar" aria-hidden="true"><i style="--n:8"></i><i class="priv" style="--n:12"></i><b>20</b></span><span class="tip">8 public, 12 private</span></li>
+          <li><span>LLM applications</span><span class="bar" aria-hidden="true"><i style="--n:6"></i><i class="priv" style="--n:7"></i><b>13</b></span><span class="tip">6 public, 7 private</span></li>
+          <li><span>Search, embeddings and RAG</span><span class="bar" aria-hidden="true"><i style="--n:7"></i><i class="priv" style="--n:3"></i><b>10</b></span><span class="tip">7 public, 3 private</span></li>
+          <li><span>Interactive charts, maps and 3D</span><span class="bar" aria-hidden="true"><i style="--n:5"></i><i class="priv" style="--n:3"></i><b>8</b></span><span class="tip">5 public, 3 private</span></li>
+          <li><span>Speech and audio</span><span class="bar" aria-hidden="true"><i style="--n:4"></i><i class="priv" style="--n:4"></i><b>8</b></span><span class="tip">4 public, 4 private</span></li>
+          <li><span>Game development</span><span class="bar" aria-hidden="true"><i style="--n:7"></i><b>7</b></span><span class="tip">7 public, 0 private</span></li>
+          <li><span>Agents and MCP</span><span class="bar" aria-hidden="true"><i style="--n:3"></i><i class="priv" style="--n:3"></i><b>6</b></span><span class="tip">3 public, 3 private</span></li>
+          <li><span>Raspberry Pi and 3D printing</span><span class="bar" aria-hidden="true"><i style="--n:2"></i><i class="priv" style="--n:4"></i><b>6</b></span><span class="tip">2 public, 4 private</span></li>
+          <li><span>Image and video</span><span class="bar" aria-hidden="true"><i style="--n:3"></i><i class="priv" style="--n:3"></i><b>6</b></span><span class="tip">3 public, 3 private</span></li>
+          <li><span>Model training and internals</span><span class="bar" aria-hidden="true"><i style="--n:4"></i><i class="priv" style="--n:2"></i><b>6</b></span><span class="tip">4 public, 2 private</span></li>
+          <li><span>Evaluation</span><span class="bar" aria-hidden="true"><i style="--n:3"></i><i class="priv" style="--n:2"></i><b>5</b></span><span class="tip">3 public, 2 private</span></li>
+          <li><span>Text analytics and translation</span><span class="bar" aria-hidden="true"><i style="--n:2"></i><i class="priv" style="--n:2"></i><b>4</b></span><span class="tip">2 public, 2 private</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 id="purpose-h">What they are for</h3>
+        <ul class="bars" aria-labelledby="purpose-h">
+          <li><span>Education</span><span class="bar" aria-hidden="true"><i style="--n:8"></i><i class="priv" style="--n:3"></i><b>11</b></span><span class="tip">8 public, 3 private</span></li>
+          <li><span>Media and audio</span><span class="bar" aria-hidden="true"><i style="--n:4"></i><i class="priv" style="--n:4"></i><b>8</b></span><span class="tip">4 public, 4 private</span></li>
+          <li><span>Games</span><span class="bar" aria-hidden="true"><i style="--n:7"></i><b>7</b></span><span class="tip">7 public, 0 private</span></li>
+          <li><span>Research and analysis</span><span class="bar" aria-hidden="true"><i style="--n:1"></i><i class="priv" style="--n:5"></i><b>6</b></span><span class="tip">1 public, 5 private</span></li>
+          <li><span>Developer tools</span><span class="bar" aria-hidden="true"><i style="--n:4"></i><i class="priv" style="--n:1"></i><b>5</b></span><span class="tip">4 public, 1 private</span></li>
+          <li><span>Home and family</span><span class="bar" aria-hidden="true"><i style="--n:2"></i><i class="priv" style="--n:2"></i><b>4</b></span><span class="tip">2 public, 2 private</span></li>
+          <li><span>Other</span><span class="bar" aria-hidden="true"><i style="--n:2"></i><i class="priv" style="--n:2"></i><b>4</b></span><span class="tip">2 public, 2 private</span></li>
+        </ul>
+        <p class="note">Counted in December 2026. A project can use several skills. Early sketches and forks are left out.</p>
+      </div>
+    </div>
+    <div class="index">
+      <div class="group">
+        <h3>Education</h3>
+        <ul>
+          <li><b>StudyBuddy AI</b><span>A study helper for children, with voice, quizzes and flashcards</span><span class="links"><a href="https://github.com/mmorrisj/KidConverse" aria-label="StudyBuddy AI, code">Code</a></span></li>
+          <li><b>Subagents and Agent Swarms</b><span>3D lessons and terminal labs on how AI agents share work</span><span class="links"><a href="https://github.com/mmorrisj/AgentSwarmViz" aria-label="Subagents and Agent Swarms, code">Code</a></span></li>
+          <li><b>Inside the Model</b><span>3D lessons on what happens inside a language model</span><span class="links"><a href="https://github.com/mmorrisj/VizTransformers" aria-label="Inside the Model, code">Code</a></span></li>
+          <li><b>Inside the Harness</b><span>A course on the software that turns a model into an agent</span><span class="links"><a href="https://mmorrisj.github.io/VisualizeAgenticDev/" aria-label="Inside the Harness, live">Live</a><a href="https://github.com/mmorrisj/VisualizeAgenticDev" aria-label="Inside the Harness, code">Code</a></span></li>
+          <li><b>Word Embedding Map</b><span>A 3D map of words placed by meaning</span><span class="links"><a href="https://mmorrisj.github.io/VizEmbedding/" aria-label="Word Embedding Map, live">Live</a><a href="https://github.com/mmorrisj/VizEmbedding" aria-label="Word Embedding Map, code">Code</a></span></li>
+          <li><b>Distilling Frontier Models</b><span>A course on teaching a small model to do a large one’s job</span><span class="links"><a href="https://github.com/mmorrisj/KnowledgeDistillation" aria-label="Distilling Frontier Models, code">Code</a></span></li>
+          <li><b>LoRA: the Adaptation Lab</b><span>An interactive lesson on fine-tuning a model cheaply</span><span class="links"><a href="https://mmorrisj.github.io/professional_development/lora/" aria-label="LoRA: the Adaptation Lab, live">Live</a><a href="https://github.com/mmorrisj/professional_development" aria-label="LoRA: the Adaptation Lab, code">Code</a></span></li>
+          <li><b>SOL Quiz Generator</b><span>Turns Virginia’s school standards into quiz questions</span><span class="links"><a href="https://github.com/mmorrisj/SOL_Generator" aria-label="SOL Quiz Generator, code">Code</a></span></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Media and audio</h3>
+        <ul>
+          <li><b>FrameKit</b><span>A suite of tools for splitting, sorting and editing video</span><span class="links"><a href="https://github.com/mmorrisj/FrameEditor" aria-label="FrameKit, code">Code</a></span></li>
+          <li><b>Video generation notebooks</b><span>Notebooks for generating video and speech, and training styles</span><span class="links"><a href="https://github.com/mmorrisj/Diffusion" aria-label="Video generation notebooks, code">Code</a></span></li>
+          <li><b>Image editing notebook</b><span>Edits images from written instructions</span><span class="links"><a href="https://github.com/mmorrisj/qwen_edit" aria-label="Image editing notebook, code">Code</a></span></li>
+          <li><b>AtunedPiano</b><span>Measures a piano’s tuning from recordings</span><span class="links"><a href="https://github.com/mmorrisj/AtunedPiano" aria-label="AtunedPiano, code">Code</a></span></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Games</h3>
+        <ul>
+          <li><b>KidHistory</b><span>Slot events into a timeline without seeing their dates</span><span class="links"><a href="https://mmorrisj.github.io/KidHistory/" aria-label="KidHistory, live">Live</a><a href="https://github.com/mmorrisj/KidHistory" aria-label="KidHistory, code">Code</a></span></li>
+          <li><b>Kids Quiz Quest</b><span>A live classroom-style quiz, joined from any phone or tablet</span><span class="links"><a href="https://mmorrisj.github.io/KidsKahoot/" aria-label="Kids Quiz Quest, live">Live</a><a href="https://github.com/mmorrisj/KidsKahoot" aria-label="Kids Quiz Quest, code">Code</a></span></li>
+          <li><b>MathBlast</b><span>An arcade game where solving the problem stops the beast</span><span class="links"><a href="https://mmorrisj.github.io/MathBlast/" aria-label="MathBlast, live">Live</a><a href="https://github.com/mmorrisj/MathBlast" aria-label="MathBlast, code">Code</a></span></li>
+          <li><b>Virginia Settlers</b><span>Build Jamestown and get the colony through the winter</span><span class="links"><a href="https://github.com/mmorrisj/VirginiaSettlers" aria-label="Virginia Settlers, code">Code</a></span></li>
+          <li><b>The Me In History</b><span>Choose-your-own-adventure history, narrated by AI from sourced facts</span><span class="links"><a href="https://github.com/mmorrisj/TheMeInHistory" aria-label="The Me In History, code">Code</a></span></li>
+          <li><b>MegaGirlz</b><span>A side-scrolling platformer built in Godot</span><span class="links"><a href="https://github.com/mmorrisj/MegaGirlz" aria-label="MegaGirlz, code">Code</a></span></li>
+          <li><b>Toys</b><span>A lost toy finds its way home across the city</span><span class="links"><a href="https://github.com/mmorrisj/Toys" aria-label="Toys, code">Code</a></span></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Research and analysis</h3>
+        <ul>
+          <li><b>Soft Power Analytics</b><span>Tracks soft-power activity in the news, traced to its sources</span><span class="links"><a href="https://github.com/mmorrisj/SoftPower_Analytics" aria-label="Soft Power Analytics, code">Code</a></span></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Developer tools</h3>
+        <ul>
+          <li><b>corpus-mcp</b><span>Gives AI assistants cited search over a document collection</span><span class="links"><a href="https://github.com/mmorrisj/corpus_mcp" aria-label="corpus-mcp, code">Code</a></span></li>
+          <li><b>Retrieval Bake-Off</b><span>Compares ways of searching documents on quality, speed and cost</span><span class="links"><a href="https://github.com/mmorrisj/retrieval_bakeoff" aria-label="Retrieval Bake-Off, code">Code</a></span></li>
+          <li><b>Why?</b><span>Searches a project’s history to explain why its code is the way it is</span><span class="links"><a href="https://github.com/mmorrisj/AnythingGoes" aria-label="Why?, code">Code</a></span></li>
+          <li><b>MindTheGap</b><span>Finds widely used open-source packages that are at risk</span><span class="links"><a href="https://github.com/mmorrisj/MindTheGap" aria-label="MindTheGap, code">Code</a></span></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Home and family</h3>
+        <ul>
+          <li><b>Family Chore Tracker</b><span>Chores, rewards and savings goals, hosted on a Raspberry Pi</span><span class="links"><a href="https://github.com/mmorrisj/ChoreTracker" aria-label="Family Chore Tracker, code">Code</a></span></li>
+          <li><b>Fairy Treehouse</b><span>A snap-together treehouse, designed in Blender for 3D printing</span><span class="links"><a href="https://github.com/mmorrisj/PrintProjects" aria-label="Fairy Treehouse, code">Code</a></span></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Other</h3>
+        <ul>
+          <li><b>MeetingMinutes</b><span>Transcribes meetings locally, so audio never leaves the computer</span><span class="links"><a href="https://github.com/mmorrisj/MeetingMinutes" aria-label="MeetingMinutes, code">Code</a></span></li>
+          <li><b>This site</b><span>A single page, with no build step</span><span class="links"><a href="https://github.com/mmorrisj/aionbuilt" aria-label="This site, code">Code</a></span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
