@@ -8,15 +8,19 @@ nothing to install.
 
 The page is `index.html`. Each section is marked with a comment.
 
-- **Work:** the lead project is the full-width `feature` block; the other two
-  sit in `pair` below it, each with an inline SVG illustration.
+- **Work:** the lead project is the full-width `feature` block, two sit in
+  `pair` below it with inline SVG illustrations, and one closes as a `slim` row.
+- **Teaching:** four cards. Three play clips from `media/`, recorded from the
+  lessons themselves (MP4 plus a JPG shown before playback). Two link to their
+  repos; swap in the live demo URLs if you prefer.
 - **LinkedIn:** there is a `TODO` in the footer where the link belongs.
 - **Colors and fonts:** CSS custom properties at the top of the `<style>` block.
   The site is dark for everyone. The accent is also written directly into a few
   SVG shapes, `favicon.svg`, and the two PNGs, so search for `#f2b140` when
   changing it.
-- **Hero animation:** plain CSS. It has a pause button and stays still for
-  visitors who ask for reduced motion.
+- **Motion:** the drawings are inline SVG animated with CSS. The "Pause motion"
+  buttons stop everything, and nothing moves for visitors who ask for reduced
+  motion.
 
 `fonts/` holds self-hosted, openly licensed (SIL OFL) typefaces. `og.png` is the
 preview shown when the link is shared; replace it if the headline changes.
