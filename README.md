@@ -19,8 +19,8 @@ The page is `index.html`. Each section is marked with a comment.
   SVG shapes, `favicon.svg`, and the two PNGs, so search for `#f2b140` when
   changing it.
 - **Motion:** the drawings are inline SVG animated with CSS. The "Pause motion"
-  buttons stop everything. Visitors whose device asks for reduced motion start
-  with a still page and a "Play motion" button.
+  buttons stop everything. Motion starts on for everyone, including
+  visitors whose device asks for reduced motion.
 
 `fonts/` holds self-hosted, openly licensed (SIL OFL) typefaces. `og.png` is the
 preview shown when the link is shared; replace it if the headline changes.

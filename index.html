@@ -239,9 +239,6 @@ footer.site a:hover { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
-  /* Still by default; pressing "Play motion" adds .play and opts back in. */
-  html:not(.play) * { animation: none !important; }
-  html:not(.play) :is(.pulse, .back, .flow) { display: none; }
 }
 </style>
 </head>
@@ -571,12 +568,11 @@ footer.site a:hover { color: var(--accent); }
 
 <script>
 // One switch for all motion. The page has several buttons for it, kept in step.
-// Visitors who prefer reduced motion start with everything still, and can press
-// Play. Clips play only while on screen.
+// Motion starts on for everyone, by the owner's choice, whatever the device's
+// reduced-motion setting. Clips play only while on screen.
 const root = document.documentElement;
 const toggles = document.querySelectorAll('.toggle');
 const videos = document.querySelectorAll('video');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const visible = new Set();
 let playing;
 
@@ -585,7 +581,6 @@ function sync() {
 }
 function setPlaying(on) {
   playing = on;
-  root.classList.toggle('play', on);
   root.classList.toggle('paused', !on);
   toggles.forEach(t => { t.textContent = on ? 'Pause motion' : 'Play motion'; });
   sync();
@@ -600,8 +595,7 @@ toggles.forEach(t => {
   t.hidden = false;
   t.addEventListener('click', () => setPlaying(!playing));
 });
-reduced.addEventListener('change', () => setPlaying(!reduced.matches));
-setPlaying(!reduced.matches);
+setPlaying(true);
 </script>
 </body>
 </html>
