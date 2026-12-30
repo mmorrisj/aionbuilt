@@ -132,6 +132,7 @@ section h2 { margin-bottom: 40px; }
 .feature .intro { display: grid; grid-template-columns: 5fr 7fr; gap: 24px 48px; padding: 44px 40px 40px; }
 .feature h3 { font-size: clamp(2rem, 3.6vw, 2.75rem); }
 .feature .intro .tags { margin-top: 20px; }
+.feature .more { display: block; width: fit-content; margin-top: 16px; position: relative; z-index: 1; } /* above the card's click target */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); }
 .steps li { padding: 24px 24px 22px; font: 400 .75rem/1.5 var(--mono); }
 .steps li + li { border-left: 1px solid var(--border); }
@@ -418,6 +419,7 @@ footer.site a:hover { color: var(--accent); }
           scoring — served as a React and FastAPI application with retrieval-backed
           research chat. Every figure drills back to the source documents behind it,
           with self-reported and third-party claims flagged separately.
+          <a class="more" href="https://mmorrisj.github.io/SoftPower_Analytics/">See the animated walkthrough</a>
         </p>
       </div>
       <ol class="steps">
@@ -652,7 +654,7 @@ footer.site a:hover { color: var(--accent); }
       <div class="group">
         <h3>Research and analysis</h3>
         <ul>
-          <li><b>Soft Power Analytics</b><span>Tracks soft-power activity in the news, traced to its sources</span><span class="links"><a href="https://github.com/mmorrisj/SoftPower_Analytics" aria-label="Soft Power Analytics, code">Code</a></span></li>
+          <li><b>Soft Power Analytics</b><span>Tracks soft-power activity in the news, traced to its sources</span><span class="links"><a href="https://mmorrisj.github.io/SoftPower_Analytics/" aria-label="Soft Power Analytics, live walkthrough">Live</a><a href="https://github.com/mmorrisj/SoftPower_Analytics" aria-label="Soft Power Analytics, code">Code</a></span></li>
           <li><b>LinguaFlow</b><span>Transcribes speech and lets a linguist correct each segment</span><span class="links"><a href="https://mmorrisj.github.io/Lingua-Flow/" aria-label="LinguaFlow, live walkthrough">Live</a><a href="https://github.com/mmorrisj/Lingua-Flow" aria-label="LinguaFlow, code">Code</a></span></li>
         </ul>
       </div>
